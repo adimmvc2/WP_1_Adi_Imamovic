@@ -1,11 +1,303 @@
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
+:root {
+    --primary: #17345D;
+    --accent: #3879DC;
+    --background: #EEF3F9;
+    --white: #FFFFFF;
+    --text: #243247;
+    --muted: #64748B;
 }
 
-h1 {
-    color: #183153;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Header i logo */
+
+header {
+    background-color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 100;
+}
+
+.logo h1 {
+    font-size: 28px;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+.logo span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Navigacija */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-menu a {
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+    color: var(--accent);
+}
+
+/* Student Fun Zone */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-btn {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.dropdown-btn:hover {
+    background-color: var(--accent);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 210px;
+    background-color: var(--white);
+    list-style: none;
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    z-index: 200;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 16px;
+    border-radius: 6px;
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--background);
+    color: var(--accent);
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+/* Glavni sadržaj */
+
+main {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 6%;
+    flex: 1;
+}
+
+/* Hero sekcija */
+
+.hero {
+    background: linear-gradient(135deg, #17345D, #2457A0);
+    color: var(--white);
+    padding: 75px 50px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+.hero p:first-child {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #BDD7FF;
+    font-weight: 600;
+}
+
+.hero h2 {
+    font-size: 46px;
+    max-width: 650px;
+    margin: 20px 0;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.hero-btn {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--white);
+    padding: 14px 25px;
+    border-radius: 8px;
+    margin-top: 25px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.hero-btn:hover {
+    background-color: #2863BD;
+}
+
+/* Informativne kartice */
+
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.info-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 30px;
+    border-top: 4px solid var(--accent);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.info-card h3 {
+    color: var(--primary);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer */
+
+footer {
+    background-color: var(--primary);
+    color: var(--white);
     text-align: center;
+    padding: 25px 20px;
+}
+
+footer p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer p:first-child {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Responsive dizajn - tableti */
+
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 50px 30px;
+    }
+
+    .hero h2 {
+        font-size: 36px;
+    }
+
+    .info-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Responsive dizajn - mobilni uređaji */
+
+@media (max-width: 600px) {
+    main {
+        padding: 25px 5%;
+    }
+
+    .hero {
+        padding: 35px 20px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .info-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dropdown-menu {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* Dinamicke podstranice */
+
+#main-content > h2 {
+    color: var(--primary);
+    font-size: 32px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--accent);
+}
+
+#main-content > p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
 }
