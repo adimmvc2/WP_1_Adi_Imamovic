@@ -1,4 +1,3 @@
-
 // Student Fun Zone - padajuci meni
 
 const dropdownBtn = document.querySelector(".dropdown-btn");
@@ -138,8 +137,146 @@ const pages = {
     `,
 
     "whiteboard": `
-        <h2>Whiteboard</h2>
-        <p>Interaktivna ploča za crtanje.</p>
+        <h2>Interaktivni Whiteboard</h2>
+
+        <p>
+            Crtajte, kreirajte i sačuvajte svoje ideje.
+        </p>
+
+        <div class="whiteboard-container">
+
+            <div class="wb-toolbar">
+
+                <div class="wb-control">
+
+                    <label for="wb-color">Boja:</label>
+
+                    <input
+                        type="color"
+                        id="wb-color"
+                        value="#17345D"
+                    >
+
+                </div>
+
+                <div class="wb-colors">
+
+                    <button
+                        class="wb-color-btn"
+                        data-color="#000000"
+                        style="background-color: #000000"
+                        title="Crna"
+                    ></button>
+
+                    <button
+                        class="wb-color-btn"
+                        data-color="#17345D"
+                        style="background-color: #17345D"
+                        title="Tamnoplava"
+                    ></button>
+
+                    <button
+                        class="wb-color-btn"
+                        data-color="#3879DC"
+                        style="background-color: #3879DC"
+                        title="Plava"
+                    ></button>
+
+                    <button
+                        class="wb-color-btn"
+                        data-color="#DC2626"
+                        style="background-color: #DC2626"
+                        title="Crvena"
+                    ></button>
+
+                    <button
+                        class="wb-color-btn"
+                        data-color="#16834A"
+                        style="background-color: #16834A"
+                        title="Zelena"
+                    ></button>
+
+                    <button
+                        class="wb-color-btn"
+                        data-color="#F4B400"
+                        style="background-color: #F4B400"
+                        title="Žuta"
+                    ></button>
+
+                    <button
+                        class="wb-color-btn"
+                        data-color="#9333EA"
+                        style="background-color: #9333EA"
+                        title="Ljubičasta"
+                    ></button>
+
+                </div>
+
+                <div class="wb-control">
+
+                    <label for="wb-size">Veličina kista:</label>
+
+                    <input
+                        type="range"
+                        id="wb-size"
+                        min="1"
+                        max="50"
+                        value="3"
+                    >
+
+                    <span id="wb-size-value">3 px</span>
+
+                </div>
+
+            </div>
+
+            <div class="wb-tools">
+
+                <button id="wb-draw" class="active">
+                    Crtaj
+                </button>
+
+                <button id="wb-eraser">
+                    Gumica
+                </button>
+
+                <button id="wb-clear">
+                    Očisti ploču
+                </button>
+
+            </div>
+
+            <div class="wb-canvas-wrapper">
+
+                <canvas
+                    id="wb-canvas"
+                    width="1200"
+                    height="650"
+                ></canvas>
+
+            </div>
+
+            <p id="wb-status">
+                Aktivan alat: Kist
+            </p>
+
+            <div class="wb-export">
+
+                <button id="wb-png">
+                    Snimi kao PNG
+                </button>
+
+                <button id="wb-pdf">
+                    Snimi kao PDF
+                </button>
+
+                <button id="wb-email">
+                    Pošalji mailom
+                </button>
+
+            </div>
+
+        </div>
     `,
 
     "visionboard": `
@@ -170,6 +307,10 @@ function showPage(page) {
 
         if (page === "kviz") {
             initQuiz();
+        }
+
+        if (page === "whiteboard") {
+            initWhiteboard();
         }
 
     } else {

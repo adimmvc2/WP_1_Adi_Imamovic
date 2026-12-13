@@ -1,0 +1,185 @@
+
+.whiteboard-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.wb-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+    background-color: var(--background);
+    border-radius: 10px;
+}
+
+.wb-control {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.wb-control label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+#wb-color {
+    width: 40px;
+    height: 35px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+#wb-size {
+    width: 100px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+#wb-size-value {
+    min-width: 35px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.wb-colors {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.wb-color-btn {
+    width: 27px;
+    height: 27px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.wb-color-btn:hover {
+    transform: scale(1.15);
+}
+
+.wb-color-btn.active {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.wb-tools {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.wb-tools button,
+.wb-export button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.wb-tools button {
+    background-color: var(--background);
+    color: var(--primary);
+}
+
+.wb-tools button:hover {
+    background-color: #DFEAFE;
+}
+
+.wb-tools button.active {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+#wb-clear {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+#wb-clear:hover {
+    background-color: #FECACA;
+}
+
+.wb-canvas-wrapper {
+    padding: 8px;
+    border: 2px solid #CBD5E1;
+    border-radius: 10px;
+    background-color: #E2E8F0;
+}
+
+#wb-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: #FFFFFF;
+    border-radius: 4px;
+    touch-action: none;
+    cursor: url("../assets/images/marker.png") 0 30, crosshair;
+}
+
+#wb-canvas.erasing {
+    cursor: crosshair;
+}
+
+#wb-status {
+    margin-top: 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.wb-export {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.wb-export button {
+    background-color: var(--accent);
+    color: var(--white);
+}
+
+.wb-export button:hover {
+    background-color: #2863BD;
+}
+
+@media (max-width: 600px) {
+    .whiteboard-container {
+        padding: 15px;
+    }
+
+    .wb-toolbar {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .wb-tools button,
+    .wb-export button {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .wb-export button {
+        width: 100%;
+    }
+}

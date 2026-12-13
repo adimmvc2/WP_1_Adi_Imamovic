@@ -1,14 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="bs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>IPI Akademija</title>
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/bingo.css">
     <link rel="stylesheet" href="css/quiz.css">
+    <link rel="stylesheet" href="css/whiteboard.css">
+    <link rel="stylesheet" href="css/export.css">
 </head>
 <body>
 
@@ -79,8 +81,57 @@
         <p>Adi Imamović</p>
     </footer>
 
+    <div id="export-modal" class="export-modal">
+
+        <div class="export-modal-content">
+
+            <h3>Pošalji mailom</h3>
+
+            <p>
+                Unesite e-mail adresu primaoca.
+                Datoteku možete prethodno snimiti kao
+                PNG ili PDF i ručno priložiti poruci.
+            </p>
+
+            <form id="export-form">
+
+                <label for="export-email">
+                    E-mail adresa
+                </label>
+
+                <input
+                    type="email"
+                    id="export-email"
+                    placeholder="ime@example.com"
+                    required
+                >
+
+                <div class="export-modal-buttons">
+
+                    <button type="submit" id="export-send">
+                        Pošalji
+                    </button>
+
+                    <button type="button" id="export-cancel">
+                        Poništi
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+    <script src="js/export.js"></script>
     <script src="js/bingo.js"></script>
     <script src="js/quiz.js"></script>
+    <script src="js/whiteboard.js"></script>
     <script src="js/main.js"></script>
 
 </body>

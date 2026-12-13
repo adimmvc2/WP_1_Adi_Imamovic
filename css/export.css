@@ -1,0 +1,102 @@
+.export-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    overflow: auto;
+}
+
+.export-modal-content {
+    width: 100%;
+    max-width: 450px;
+    margin: 15vh auto 0;
+    padding: 30px;
+    background-color: var(--white);
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.export-modal-content h3 {
+    color: var(--primary);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.export-modal-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.export-modal-content label {
+    display: block;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.export-modal-content input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #CBD5E1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.export-modal-content input:focus {
+    border-color: var(--accent);
+}
+
+.export-modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.export-modal-buttons button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#export-send {
+    background-color: var(--accent);
+    color: var(--white);
+    border: 2px solid var(--accent);
+}
+
+#export-send:hover {
+    background-color: #2863BD;
+}
+
+#export-cancel {
+    background-color: var(--white);
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+#export-cancel:hover {
+    background-color: var(--background);
+}
+
+@media (max-width: 600px) {
+    .export-modal-content {
+        padding: 22px;
+    }
+
+    .export-modal-buttons {
+        flex-direction: column;
+    }
+
+    .export-modal-buttons button {
+        width: 100%;
+    }
+}
