@@ -33,7 +33,7 @@ const pages = {
 
     "o-nama": `
         <h2>O nama</h2>
-        <p>Dobro dosli na IPI Akademiju.</p>
+        <p>Dobro došli na IPI Akademiju.</p>
     `,
 
     "studij": `
@@ -46,56 +46,105 @@ const pages = {
         <p>Kontakt informacije IPI Akademije.</p>
     `,
 
+    "bingo": `
+        <h2>Bingo</h2>
+        <p>Popuni red, kolonu ili dijagonalu i osvoji Bingo!</p>
 
-"bingo": `
-    <h2>Bingo</h2>
-    <p>Popuni red, kolonu ili dijagonalu i osvoji Bingo!</p>
+        <div class="bingo-container">
 
-    <div class="bingo-container">
+            <div class="bingo-number">
+                <p>Posljednji izvučeni broj</p>
+                <div id="drawn-number">?</div>
+            </div>
 
-        <div class="bingo-number">
-            <p>Posljednji izvučeni broj</p>
-            <div id="drawn-number">?</div>
+            <div class="bingo-controls">
+                <button id="draw-number">Izvuci broj</button>
+                <button id="new-game">Nova igra</button>
+            </div>
+
+            <div class="bingo-letters">
+                <span>B</span>
+                <span>I</span>
+                <span>N</span>
+                <span>G</span>
+                <span>O</span>
+            </div>
+
+            <div id="bingo-board"></div>
+
+            <p id="bingo-status">Igra je spremna.</p>
+
+            <p id="bingo-counter">
+                Izvučeno brojeva: 0 / 75
+            </p>
+
+            <div id="bingo-history"></div>
+
         </div>
-
-        <div class="bingo-controls">
-            <button id="draw-number">Izvuci broj</button>
-            <button id="new-game">Nova igra</button>
-        </div>
-
-        <div class="bingo-letters">
-            <span>B</span>
-            <span>I</span>
-            <span>N</span>
-            <span>G</span>
-            <span>O</span>
-        </div>
-
-        <div id="bingo-board"></div>
-
-        <p id="bingo-status">Igra je spremna.</p>
-
-        <p id="bingo-counter">Izvučeno brojeva: 0 / 75</p>
-
-        <div id="bingo-history"></div>
-
-    </div>
-`,
-
+    `,
 
     "kviz": `
         <h2>Kviz</h2>
-        <p>Testirajte svoje znanje.</p>
+        <p>Testirajte svoje znanje iz web programiranja.</p>
+
+        <div class="quiz-container">
+
+            <div class="quiz-header">
+                <span id="quiz-progress">Pitanje 1 / 10</span>
+                <span id="quiz-score">Bodovi: 0</span>
+            </div>
+
+            <div class="quiz-progress-track">
+                <div id="quiz-progress-bar"></div>
+            </div>
+
+            <div id="quiz-game">
+
+                <h3 id="quiz-question"></h3>
+
+                <div id="quiz-answers"></div>
+
+                <p id="quiz-feedback"></p>
+
+                <div class="quiz-controls">
+                    <button id="quiz-next" disabled>
+                        Sljedeće pitanje
+                    </button>
+
+                    <button id="quiz-restart">
+                        Novi kviz
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="quiz-result" hidden>
+
+                <h3>Kviz je završen!</h3>
+
+                <div id="quiz-percentage"></div>
+
+                <p id="quiz-final-score"></p>
+
+                <p id="quiz-result-message"></p>
+
+                <button id="quiz-play-again">
+                    Igraj ponovo
+                </button>
+
+            </div>
+
+        </div>
     `,
 
     "whiteboard": `
         <h2>Whiteboard</h2>
-        <p>Interaktivna ploca za crtanje.</p>
+        <p>Interaktivna ploča za crtanje.</p>
     `,
 
     "visionboard": `
         <h2>Visual Board</h2>
-        <p>Kreirajte vlastitu vizuelnu plocu.</p>
+        <p>Kreirajte vlastitu vizuelnu ploču.</p>
     `,
 
     "kanban": `
@@ -109,8 +158,7 @@ const pages = {
     `
 };
 
-// Funkcija za prikaz odabrane stranice
-
+// Prikaz odabrane stranice
 
 function showPage(page) {
     if (Object.hasOwn(pages, page)) {
@@ -118,6 +166,10 @@ function showPage(page) {
 
         if (page === "bingo") {
             initBingo();
+        }
+
+        if (page === "kviz") {
+            initQuiz();
         }
 
     } else {

@@ -1,0 +1,224 @@
+
+.quiz-container {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 35px;
+    background-color: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#quiz-score {
+    background-color: var(--background);
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.quiz-progress-track {
+    width: 100%;
+    height: 10px;
+    background-color: var(--background);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+#quiz-progress-bar {
+    width: 0;
+    height: 100%;
+    background-color: var(--accent);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+#quiz-question {
+    font-size: 24px;
+    color: var(--primary);
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+#quiz-answers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-answer {
+    width: 100%;
+    padding: 18px 20px;
+    background-color: var(--background);
+    color: var(--primary);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.quiz-answer:hover:not(:disabled) {
+    border-color: var(--accent);
+    background-color: #DFEAFE;
+}
+
+.quiz-answer:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.quiz-answer.correct {
+    background-color: #DCFCE7;
+    border-color: #16834A;
+    color: #166534;
+}
+
+.quiz-answer.incorrect {
+    background-color: #FEE2E2;
+    border-color: #DC2626;
+    color: #991B1B;
+}
+
+#quiz-feedback {
+    min-height: 28px;
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+#quiz-feedback.correct-feedback {
+    color: #16834A;
+}
+
+#quiz-feedback.incorrect-feedback {
+    color: #DC2626;
+}
+
+.quiz-controls {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.quiz-controls button,
+#quiz-play-again {
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+#quiz-next,
+#quiz-play-again {
+    background-color: var(--accent);
+    color: var(--white);
+    border: 2px solid var(--accent);
+}
+
+#quiz-next:hover:not(:disabled),
+#quiz-play-again:hover {
+    background-color: #2863BD;
+}
+
+#quiz-next:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#quiz-restart {
+    background-color: var(--white);
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+#quiz-restart:hover {
+    background-color: var(--background);
+}
+
+#quiz-result {
+    text-align: center;
+    padding: 15px 0;
+}
+
+#quiz-result h3 {
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+#quiz-percentage {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 8px solid var(--accent);
+    border-radius: 50%;
+    background-color: var(--background);
+    color: var(--primary);
+    font-size: 38px;
+    font-weight: bold;
+}
+
+#quiz-final-score {
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+#quiz-result-message {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 600px) {
+    .quiz-container {
+        padding: 22px 15px;
+    }
+
+    .quiz-header {
+        font-size: 13px;
+    }
+
+    #quiz-question {
+        font-size: 20px;
+    }
+
+    .quiz-answer {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .quiz-controls {
+        flex-direction: column;
+    }
+
+    .quiz-controls button {
+        width: 100%;
+    }
+
+    #quiz-percentage {
+        width: 120px;
+        height: 120px;
+        font-size: 30px;
+    }
+}
