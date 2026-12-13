@@ -106,6 +106,7 @@ const pages = {
                 <p id="quiz-feedback"></p>
 
                 <div class="quiz-controls">
+
                     <button id="quiz-next" disabled>
                         Sljedeće pitanje
                     </button>
@@ -113,6 +114,7 @@ const pages = {
                     <button id="quiz-restart">
                         Novi kviz
                     </button>
+
                 </div>
 
             </div>
@@ -139,9 +141,7 @@ const pages = {
     "whiteboard": `
         <h2>Interaktivni Whiteboard</h2>
 
-        <p>
-            Crtajte, kreirajte i sačuvajte svoje ideje.
-        </p>
+        <p>Crtajte, kreirajte i sačuvajte svoje ideje.</p>
 
         <div class="whiteboard-container">
 
@@ -280,8 +280,80 @@ const pages = {
     `,
 
     "visionboard": `
-        <h2>Visual Board</h2>
-        <p>Kreirajte vlastitu vizuelnu ploču.</p>
+        <h2>Vision Board</h2>
+
+        <p>
+            Organizujte svoje ideje, ciljeve i inspiraciju.
+        </p>
+
+        <div class="vision-container">
+
+            <div class="vb-toolbar">
+
+                <button id="vb-add-note">
+                    Dodaj bilješku
+                </button>
+
+                <button id="vb-add-image">
+                    Dodaj sliku
+                </button>
+
+                <button id="vb-add-quote">
+                    Dodaj citat
+                </button>
+
+                <button id="vb-upload">
+                    Vlastita slika
+                </button>
+
+                <button id="vb-save">
+                    Sačuvaj ploču
+                </button>
+
+                <button id="vb-load">
+                    Učitaj ploču
+                </button>
+
+                <button id="vb-clear">
+                    Očisti ploču
+                </button>
+
+                <input
+                    type="file"
+                    id="vb-file"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    hidden
+                >
+
+            </div>
+
+            <div class="vb-board-wrapper">
+
+                <div id="vb-board"></div>
+
+            </div>
+
+            <p id="vb-status">
+                Ploča je spremna za korištenje.
+            </p>
+
+            <div class="vb-export">
+
+                <button id="vb-png">
+                    Snimi kao PNG
+                </button>
+
+                <button id="vb-pdf">
+                    Snimi kao PDF
+                </button>
+
+                <button id="vb-email">
+                    Pošalji mailom
+                </button>
+
+            </div>
+
+        </div>
     `,
 
     "kanban": `
@@ -311,6 +383,10 @@ function showPage(page) {
 
         if (page === "whiteboard") {
             initWhiteboard();
+        }
+
+        if (page === "visionboard") {
+            initVisionboard();
         }
 
     } else {

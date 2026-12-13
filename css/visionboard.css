@@ -1,0 +1,230 @@
+.vision-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.vb-toolbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px;
+    background-color: var(--background);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.vb-toolbar button,
+.vb-export button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.vb-toolbar button {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.vb-toolbar button:hover {
+    background-color: var(--accent);
+}
+
+#vb-clear {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+#vb-clear:hover {
+    background-color: #FECACA;
+}
+
+.vb-board-wrapper {
+    overflow: auto;
+    border: 3px solid var(--primary);
+    border-radius: 10px;
+}
+
+#vb-board {
+    position: relative;
+    width: 100%;
+    min-width: 500px;
+    height: 600px;
+    background-color: #D6C29B;
+    background-image: url("../assets/visionboard/pluto.png");
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.vb-item {
+    position: absolute;
+    padding: 30px 15px 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    color: #243247;
+}
+
+.vb-note {
+    width: 180px;
+    min-height: 140px;
+}
+
+.vb-note.color1 {
+    background-color: #FDFD96;
+}
+
+.vb-note.color2 {
+    background-color: #FFB6B9;
+}
+
+.vb-note.color3 {
+    background-color: #C6F1E7;
+}
+
+.vb-note.color4 {
+    background-color: #F6D6AD;
+}
+
+.vb-note.color5 {
+    background-color: #D4A5A5;
+}
+
+.vb-note.color6 {
+    background-color: #B5EAD7;
+}
+
+.vb-quote {
+    width: 240px;
+    min-height: 130px;
+    background-color: #FFF9EF;
+    border-left: 4px solid var(--accent);
+    font-family: Georgia, serif;
+    font-style: italic;
+    text-align: center;
+}
+
+.vb-image {
+    width: 190px;
+    background-color: var(--white);
+    padding-bottom: 12px;
+}
+
+.vb-image img {
+    display: block;
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: 4px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.vb-text {
+    width: 100%;
+    min-height: 75px;
+    max-height: 230px;
+    overflow: auto;
+    outline: none;
+    font-size: 15px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    cursor: text;
+}
+
+.vb-text:focus {
+    outline: 1px dashed rgba(0, 0, 0, 0.25);
+}
+
+.vb-drag-handle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 30px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+    color: #64748B;
+    font-size: 16px;
+}
+
+.vb-delete {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: #64748B;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.vb-delete:hover {
+    background-color: #FEE2E2;
+    color: #DC2626;
+}
+
+#vb-status {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.vb-export {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.vb-export button {
+    background-color: var(--accent);
+    color: var(--white);
+}
+
+.vb-export button:hover {
+    background-color: #2863BD;
+}
+
+@media (max-width: 600px) {
+    .vision-container {
+        padding: 15px;
+    }
+
+    .vb-toolbar {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .vb-toolbar button {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    #vb-board {
+        height: 500px;
+    }
+
+    .vb-export button {
+        width: 100%;
+    }
+}
