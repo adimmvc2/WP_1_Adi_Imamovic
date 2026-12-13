@@ -24,7 +24,6 @@ dropdownLinks.forEach(function (link) {
 // Dinamicka navigacija
 
 const mainContent = document.getElementById("main-content");
-
 const homeContent = mainContent.innerHTML;
 
 const pages = {
@@ -506,13 +505,103 @@ const pages = {
 
     "akvarijum": `
         <h2>Akvarijum</h2>
-        <p>Kreirajte vlastiti interaktivni akvarijum.</p>
+
+        <p>
+            Kreirajte vlastiti interaktivni akvarijum.
+        </p>
+
+        <div class="aquarium-container">
+
+            <div class="aq-toolbar">
+
+                <div class="aq-control">
+                    <label for="aq-fish-type">Vrsta ribe</label>
+                    <select id="aq-fish-type">
+                        <option value="goldfish">Zlatna ribica</option>
+                        <option value="tropical">Tropska riba</option>
+                        <option value="puffer">Napuhanka</option>
+                    </select>
+                </div>
+
+                <button id="aq-add-fish">Dodaj ribu</button>
+
+                <div class="aq-control">
+                    <label for="aq-decoration-type">Ukras</label>
+                    <select id="aq-decoration-type">
+                        <option value="plant">Biljka</option>
+                        <option value="coral">Koralj</option>
+                        <option value="rock">Kamen</option>
+                        <option value="shell">Školjka</option>
+                    </select>
+                </div>
+
+                <button id="aq-add-decoration">Dodaj ukras</button>
+                <button id="aq-feed">Nahrani ribe</button>
+                <button id="aq-bubbles">Mjehurići</button>
+                <button id="aq-clear">Očisti akvarijum</button>
+
+            </div>
+
+            <div class="aq-stats">
+
+                <article class="aq-stat">
+                    <strong id="aq-fish-count">0</strong>
+                    <span>Ribe</span>
+                </article>
+
+                <article class="aq-stat">
+                    <strong id="aq-decoration-count">0</strong>
+                    <span>Ukrasi</span>
+                </article>
+
+                <article class="aq-stat">
+                    <strong id="aq-food-count">0</strong>
+                    <span>Hrana u vodi</span>
+                </article>
+
+            </div>
+
+            <div id="aq-tank" class="aq-tank">
+                <div class="aq-light"></div>
+                <div id="aq-bubble-layer"></div>
+                <div id="aq-food-layer"></div>
+                <div id="aq-decoration-layer"></div>
+                <div id="aq-fish-layer"></div>
+                <div class="aq-sand"></div>
+            </div>
+
+            <p id="aq-status">
+                Akvarijum je spreman. Dodajte ribu ili ukras.
+            </p>
+
+            <div class="aq-export">
+
+                <button id="aq-png">
+                    Snimi kao PNG
+                </button>
+
+                <button id="aq-pdf">
+                    Snimi kao PDF
+                </button>
+
+                <button id="aq-email">
+                    Pošalji mailom
+                </button>
+
+            </div>
+
+        </div>
     `
 };
 
 // Prikaz odabrane stranice
 
 function showPage(page) {
+    if (typeof window.destroyAquarium === "function") {
+        window.destroyAquarium();
+        window.destroyAquarium = null;
+    }
+
     if (Object.hasOwn(pages, page)) {
         mainContent.innerHTML = pages[page];
 
@@ -536,6 +625,10 @@ function showPage(page) {
             initKanban();
         }
 
+        if (page === "akvarijum") {
+            initAquarium();
+        }
+
     } else {
         mainContent.innerHTML = homeContent;
     }
@@ -545,26 +638,23 @@ function showPage(page) {
 
 function loadPage() {
     const page = window.location.hash.substring(1) || "pocetna";
-
     showPage(page);
 }
 
 window.addEventListener("hashchange", loadPage);
 
-loadPage();
-
+// Unaprijedjeni sadrzaj akademskih stranica
 Object.assign(pages, academyPages);
 
-window.addEventListener(
-    "hashchange",
-    initializeAcademyPage
-);
+window.addEventListener("hashchange", initializeAcademyPage);
 
 const currentAcademyPage =
     window.location.hash.substring(1) || "pocetna";
 
 if (Object.hasOwn(academyPages, currentAcademyPage)) {
     showPage(currentAcademyPage);
+} else {
+    loadPage();
 }
 
 initializeAcademyPage();

@@ -1,0 +1,266 @@
+.aquarium-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.aq-toolbar,
+.aq-export {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.aq-toolbar {
+    padding: 18px;
+    margin-bottom: 22px;
+    background-color: var(--background);
+    border-radius: 10px;
+}
+
+.aq-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.aq-control label {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.aq-control select {
+    min-width: 170px;
+    padding: 11px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    background-color: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.aq-toolbar button,
+.aq-export button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.aq-toolbar button:hover,
+.aq-export button:hover {
+    transform: translateY(-2px);
+}
+
+#aq-add-fish,
+#aq-add-decoration,
+#aq-feed,
+#aq-bubbles {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+#aq-add-fish:hover,
+#aq-add-decoration:hover,
+#aq-feed:hover,
+#aq-bubbles:hover {
+    background-color: var(--accent);
+}
+
+#aq-clear {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+#aq-clear:hover {
+    background-color: #FECACA;
+}
+
+.aq-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.aq-stat {
+    background-color: #F8FAFC;
+    border-radius: 12px;
+    padding: 18px 15px;
+    text-align: center;
+    border: 1px solid #E2E8F0;
+}
+
+.aq-stat strong {
+    display: block;
+    font-size: 28px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.aq-stat span {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.aq-tank {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 460px;
+    border-radius: 18px;
+    border: 6px solid #7CC3F2;
+    background:
+        linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0) 18%),
+        linear-gradient(to bottom, #8DDCFF 0%, #4BB5E8 45%, #1C79B8 100%);
+    box-shadow:
+        inset 0 0 30px rgba(255,255,255,0.15),
+        inset 0 -30px 60px rgba(0,0,0,0.08);
+}
+
+.aq-light {
+    position: absolute;
+    top: -20px;
+    left: -10%;
+    width: 60%;
+    height: 140%;
+    background: linear-gradient(
+        110deg,
+        rgba(255,255,255,0.22),
+        rgba(255,255,255,0.03) 45%,
+        rgba(255,255,255,0)
+    );
+    transform: skewX(-18deg);
+    pointer-events: none;
+}
+
+#aq-bubble-layer,
+#aq-food-layer,
+#aq-decoration-layer,
+#aq-fish-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.aq-sand {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 62px;
+    background:
+        radial-gradient(circle at 10px 10px, #E5D39A 18%, transparent 19%),
+        radial-gradient(circle at 35px 22px, #DDBB7A 16%, transparent 17%),
+        radial-gradient(circle at 55px 12px, #F1E2AD 17%, transparent 18%),
+        linear-gradient(to bottom, #E7D59E, #D8BD74);
+    background-size: 70px 35px, 80px 35px, 90px 35px, 100% 100%;
+    border-top: 2px solid rgba(255,255,255,0.25);
+}
+
+.aq-fish {
+    position: absolute;
+    user-select: none;
+    cursor: pointer;
+    line-height: 1;
+    transition: filter 0.2s;
+    will-change: transform;
+}
+
+.aq-fish:hover {
+    filter: brightness(1.08) drop-shadow(0 3px 5px rgba(0,0,0,0.15));
+}
+
+.aq-decoration {
+    position: absolute;
+    bottom: 35px;
+    user-select: none;
+    cursor: pointer;
+    line-height: 1;
+    transition: transform 0.2s;
+}
+
+.aq-decoration:hover {
+    transform: translateY(-3px);
+}
+
+.aq-food {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #7B4F1D;
+    border-radius: 50%;
+    box-shadow: inset -1px -1px 0 rgba(0,0,0,0.2);
+}
+
+.aq-bubble {
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.45);
+    box-shadow: inset -2px -2px 0 rgba(255,255,255,0.18);
+}
+
+#aq-status {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.aq-export {
+    margin-top: 24px;
+}
+
+.aq-export button {
+    background-color: var(--accent);
+    color: var(--white);
+}
+
+.aq-export button:hover {
+    background-color: #2863BD;
+}
+
+@media (max-width: 850px) {
+    .aq-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .aq-tank {
+        height: 400px;
+    }
+}
+
+@media (max-width: 600px) {
+    .aquarium-container {
+        padding: 15px;
+    }
+
+    .aq-toolbar {
+        padding: 14px;
+        align-items: stretch;
+    }
+
+    .aq-control {
+        width: 100%;
+    }
+
+    .aq-control select,
+    .aq-toolbar button,
+    .aq-export button {
+        width: 100%;
+    }
+
+    .aq-tank {
+        height: 350px;
+    }
+}
