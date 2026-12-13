@@ -46,10 +46,42 @@ const pages = {
         <p>Kontakt informacije IPI Akademije.</p>
     `,
 
-    "bingo": `
-        <h2>Bingo</h2>
-        <p>Dobro dosli u Bingo igru.</p>
-    `,
+
+"bingo": `
+    <h2>Bingo</h2>
+    <p>Popuni red, kolonu ili dijagonalu i osvoji Bingo!</p>
+
+    <div class="bingo-container">
+
+        <div class="bingo-number">
+            <p>Posljednji izvučeni broj</p>
+            <div id="drawn-number">?</div>
+        </div>
+
+        <div class="bingo-controls">
+            <button id="draw-number">Izvuci broj</button>
+            <button id="new-game">Nova igra</button>
+        </div>
+
+        <div class="bingo-letters">
+            <span>B</span>
+            <span>I</span>
+            <span>N</span>
+            <span>G</span>
+            <span>O</span>
+        </div>
+
+        <div id="bingo-board"></div>
+
+        <p id="bingo-status">Igra je spremna.</p>
+
+        <p id="bingo-counter">Izvučeno brojeva: 0 / 75</p>
+
+        <div id="bingo-history"></div>
+
+    </div>
+`,
+
 
     "kviz": `
         <h2>Kviz</h2>
@@ -79,9 +111,15 @@ const pages = {
 
 // Funkcija za prikaz odabrane stranice
 
+
 function showPage(page) {
     if (Object.hasOwn(pages, page)) {
         mainContent.innerHTML = pages[page];
+
+        if (page === "bingo") {
+            initBingo();
+        }
+
     } else {
         mainContent.innerHTML = homeContent;
     }
