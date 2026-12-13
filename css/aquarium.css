@@ -119,12 +119,63 @@
     height: 460px;
     border-radius: 18px;
     border: 6px solid #7CC3F2;
-    background:
-        linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0) 18%),
-        linear-gradient(to bottom, #8DDCFF 0%, #4BB5E8 45%, #1C79B8 100%);
+    background: linear-gradient(
+        to bottom,
+        #8DDCFF 0%,
+        #4BB5E8 45%,
+        #1C79B8 100%
+    );
     box-shadow:
         inset 0 0 30px rgba(255,255,255,0.15),
         inset 0 -30px 60px rgba(0,0,0,0.08);
+    transition: background-color 0.3s;
+}
+
+/* Boje vode */
+
+.aq-tank.water-blue {
+    background: linear-gradient(
+        to bottom,
+        #8DDCFF,
+        #4BB5E8,
+        #1C79B8
+    );
+}
+
+.aq-tank.water-turquoise {
+    background: linear-gradient(
+        to bottom,
+        #A7F3E8,
+        #2DD4BF,
+        #0F766E
+    );
+}
+
+.aq-tank.water-green {
+    background: linear-gradient(
+        to bottom,
+        #BBF7D0,
+        #4ADE80,
+        #15803D
+    );
+}
+
+.aq-tank.water-purple {
+    background: linear-gradient(
+        to bottom,
+        #DDD6FE,
+        #A78BFA,
+        #6D28D9
+    );
+}
+
+.aq-tank.water-dark {
+    background: linear-gradient(
+        to bottom,
+        #47749D,
+        #17345D,
+        #071B35
+    );
 }
 
 .aq-light {
@@ -141,6 +192,7 @@
     );
     transform: skewX(-18deg);
     pointer-events: none;
+    z-index: 1;
 }
 
 #aq-bubble-layer,
@@ -149,6 +201,23 @@
 #aq-fish-layer {
     position: absolute;
     inset: 0;
+    pointer-events: none;
+}
+
+#aq-bubble-layer {
+    z-index: 2;
+}
+
+#aq-food-layer {
+    z-index: 3;
+}
+
+#aq-decoration-layer {
+    z-index: 4;
+}
+
+#aq-fish-layer {
+    z-index: 5;
 }
 
 .aq-sand {
@@ -158,38 +227,68 @@
     bottom: 0;
     height: 62px;
     background:
-        radial-gradient(circle at 10px 10px, #E5D39A 18%, transparent 19%),
-        radial-gradient(circle at 35px 22px, #DDBB7A 16%, transparent 17%),
-        radial-gradient(circle at 55px 12px, #F1E2AD 17%, transparent 18%),
-        linear-gradient(to bottom, #E7D59E, #D8BD74);
-    background-size: 70px 35px, 80px 35px, 90px 35px, 100% 100%;
+        radial-gradient(
+            circle at 10px 10px,
+            #E5D39A 18%,
+            transparent 19%
+        ),
+        radial-gradient(
+            circle at 35px 22px,
+            #DDBB7A 16%,
+            transparent 17%
+        ),
+        radial-gradient(
+            circle at 55px 12px,
+            #F1E2AD 17%,
+            transparent 18%
+        ),
+        linear-gradient(
+            to bottom,
+            #E7D59E,
+            #D8BD74
+        );
+
+    background-size:
+        70px 35px,
+        80px 35px,
+        90px 35px,
+        100% 100%;
+
     border-top: 2px solid rgba(255,255,255,0.25);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Ribe i ukrasi */
+
+.aq-fish,
+.aq-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    user-select: none;
+    touch-action: none;
+    pointer-events: auto;
+    cursor: grab;
+    line-height: 1;
 }
 
 .aq-fish {
-    position: absolute;
-    user-select: none;
-    cursor: pointer;
-    line-height: 1;
-    transition: filter 0.2s;
     will-change: transform;
+    transition: filter 0.2s;
 }
 
-.aq-fish:hover {
-    filter: brightness(1.08) drop-shadow(0 3px 5px rgba(0,0,0,0.15));
-}
-
-.aq-decoration {
-    position: absolute;
-    bottom: 35px;
-    user-select: none;
-    cursor: pointer;
-    line-height: 1;
-    transition: transform 0.2s;
-}
-
+.aq-fish:hover,
 .aq-decoration:hover {
-    transform: translateY(-3px);
+    filter: brightness(1.1)
+        drop-shadow(0 3px 5px rgba(0,0,0,0.2));
+}
+
+.aq-fish.dragging,
+.aq-decoration.dragging {
+    cursor: grabbing;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,0.3));
+    z-index: 10;
 }
 
 .aq-food {
@@ -199,6 +298,7 @@
     background-color: #7B4F1D;
     border-radius: 50%;
     box-shadow: inset -1px -1px 0 rgba(0,0,0,0.2);
+    pointer-events: none;
 }
 
 .aq-bubble {
@@ -207,6 +307,20 @@
     background-color: rgba(255,255,255,0.25);
     border: 1px solid rgba(255,255,255,0.45);
     box-shadow: inset -2px -2px 0 rgba(255,255,255,0.18);
+    pointer-events: none;
+}
+
+/* Uputstvo za korisnika */
+
+.aq-instructions {
+    margin-top: 15px;
+    padding: 14px;
+    background-color: var(--background);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 13px;
+    line-height: 1.7;
 }
 
 #aq-status {
@@ -229,6 +343,13 @@
 .aq-export button:hover {
     background-color: #2863BD;
 }
+
+.aq-export button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Responsive dizajn */
 
 @media (max-width: 850px) {
     .aq-stats {
