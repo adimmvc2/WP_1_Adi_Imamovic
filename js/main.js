@@ -358,7 +358,150 @@ const pages = {
 
     "kanban": `
         <h2>Kanban Board</h2>
-        <p>Organizujte svoje zadatke.</p>
+
+        <p>
+            Organizujte svoje zadatke i pratite napredak.
+        </p>
+
+        <div class="kanban-container">
+
+            <div class="kb-toolbar">
+
+                <button id="kb-add">
+                    Dodaj zadatak
+                </button>
+
+                <button id="kb-clear">
+                    Očisti ploču
+                </button>
+
+            </div>
+
+            <div id="kb-board">
+
+                <div class="kb-column" data-status="todo">
+
+                    <div class="kb-column-header">
+                        <h3>To Do</h3>
+                        <span class="kb-count">0</span>
+                    </div>
+
+                    <div class="kb-task-list"></div>
+
+                </div>
+
+                <div class="kb-column" data-status="progress">
+
+                    <div class="kb-column-header">
+                        <h3>In Progress</h3>
+                        <span class="kb-count">0</span>
+                    </div>
+
+                    <div class="kb-task-list"></div>
+
+                </div>
+
+                <div class="kb-column" data-status="done">
+
+                    <div class="kb-column-header">
+                        <h3>Done</h3>
+                        <span class="kb-count">0</span>
+                    </div>
+
+                    <div class="kb-task-list"></div>
+
+                </div>
+
+            </div>
+
+            <p id="kb-status">
+                Ploča je spremna za korištenje.
+            </p>
+
+            <div class="kb-export">
+
+                <button id="kb-png">
+                    Snimi kao PNG
+                </button>
+
+                <button id="kb-pdf">
+                    Snimi kao PDF
+                </button>
+
+                <button id="kb-email">
+                    Pošalji mailom
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="kb-task-modal" class="kb-modal">
+
+            <div class="kb-modal-content">
+
+                <h3 id="kb-modal-title">
+                    Dodaj zadatak
+                </h3>
+
+                <form id="kb-task-form">
+
+                    <label for="kb-task-input">
+                        Naziv zadatka
+                    </label>
+
+                    <textarea
+                        id="kb-task-input"
+                        rows="4"
+                        maxlength="300"
+                        placeholder="Unesite svoj zadatak..."
+                        required
+                    ></textarea>
+
+                    <div class="kb-modal-buttons">
+
+                        <button type="submit" id="kb-task-submit">
+                            Dodaj
+                        </button>
+
+                        <button type="button" id="kb-task-cancel">
+                            Poništi
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div id="kb-clear-modal" class="kb-modal">
+
+            <div class="kb-modal-content">
+
+                <h3>Očisti cijelu ploču?</h3>
+
+                <p>
+                    Svi zadaci bit će trajno obrisani.
+                    Ova radnja se ne može poništiti.
+                </p>
+
+                <div class="kb-modal-buttons">
+
+                    <button id="kb-clear-yes">
+                        Očisti
+                    </button>
+
+                    <button id="kb-clear-no">
+                        Poništi
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
     `,
 
     "akvarijum": `
@@ -387,6 +530,10 @@ function showPage(page) {
 
         if (page === "visionboard") {
             initVisionboard();
+        }
+
+        if (page === "kanban") {
+            initKanban();
         }
 
     } else {
