@@ -552,3 +552,19 @@ function loadPage() {
 window.addEventListener("hashchange", loadPage);
 
 loadPage();
+
+Object.assign(pages, academyPages);
+
+window.addEventListener(
+    "hashchange",
+    initializeAcademyPage
+);
+
+const currentAcademyPage =
+    window.location.hash.substring(1) || "pocetna";
+
+if (Object.hasOwn(academyPages, currentAcademyPage)) {
+    showPage(currentAcademyPage);
+}
+
+initializeAcademyPage();
